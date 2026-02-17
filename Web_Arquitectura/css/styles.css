@@ -1,0 +1,1503 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #0b0b0b;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* =============================================================== */
+/* ==================== PANTALLA DE CARGA ======================== */
+/* =============================================================== */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #4a0000 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Logo 3D con animación de rotación */
+.logo-3d {
+    animation: rotate3d 3s infinite linear;
+    font-size: 120px;
+    margin-bottom: 2rem;
+}
+
+@keyframes rotate3d {
+    0% { transform: perspective(1000px) rotateY(0deg) rotateX(0deg); }
+    100% { transform: perspective(1000px) rotateY(360deg) rotateX(360deg); }
+}
+
+/* Texto de carga con efecto glow */
+.loading-text {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #dc2626;
+    animation: glow 2s infinite;
+    letter-spacing: 0.2em;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(220, 38, 38, 0.8), 0 0 40px rgba(220, 38, 38, 0.5); }
+    50% { text-shadow: 0 0 40px rgba(220, 38, 38, 1), 0 0 80px rgba(220, 38, 38, 0.8); }
+}
+
+/* Barra de progreso animada */
+.loading-bar {
+    width: 16rem;
+    height: 0.25rem;
+    background-color: #1f1f1f;
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.loading-progress {
+    height: 100%;
+    background-color: #dc2626;
+    border-radius: 9999px;
+    animation: progress 2s ease-in-out infinite;
+}
+
+@keyframes progress {
+    0% { width: 0%; }
+    50% { width: 60%; }
+    100% { width: 100%; }
+}
+
+/* =============================================================== */
+/* ==================== HEADER PRINCIPAL ========================= */
+/* =============================================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    padding: 1rem 2rem;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Logo principal con efecto de clic */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #dc2626;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Menú de navegación principal */
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #dc2626;
+}
+
+/* Acciones del header (búsqueda, notificaciones, usuario) */
+.header-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+
+.icon-btn:hover {
+    color: #dc2626;
+}
+
+/* =============================================================== */
+/* ==================== MENÚ LATERAL ============================= */
+/* =============================================================== */
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 300px;
+    height: 100vh;
+    background: linear-gradient(180deg, rgba(26, 26, 26, 0.98) 0%, rgba(0, 0, 0, 0.98) 100%);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    transition: left 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+}
+
+.side-menu.active {
+    left: 0;
+}
+
+/* Overlay para cerrar menú al hacer clic fuera */
+.side-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.side-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Cabecera del menú lateral */
+.side-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    border-bottom: 1px solid #333;
+}
+
+.side-menu-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #dc2626;
+}
+
+/* Botón de cerrar menú con animación de rotación */
+.side-menu-close {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.side-menu-close:hover {
+    color: #dc2626;
+    transform: rotate(90deg);
+}
+
+/* Contenido del menú lateral */
+.side-menu-content {
+    padding: 1rem 0;
+}
+
+/* Elementos del menú con efecto de barra lateral */
+.side-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.side-menu-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background-color: #dc2626;
+    transform: translateX(-4px);
+    transition: transform 0.3s ease;
+}
+
+.side-menu-item:hover::before {
+    transform: translateX(0);
+}
+
+.side-menu-item:hover {
+    background-color: rgba(220, 38, 38, 0.1);
+    padding-left: 2rem;
+}
+
+.side-menu-item .icon {
+    font-size: 1.5rem;
+    width: 30px;
+    text-align: center;
+}
+
+/* Divisor del menú */
+.side-menu-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #333, transparent);
+    margin: 1rem 0;
+}
+
+/* Sección de usuario en el menú */
+.side-menu-user {
+    padding: 1.5rem;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, transparent 100%);
+}
+
+.side-menu-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.side-menu-user-info h4 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    color: #ffffff;
+}
+
+.side-menu-user-info p {
+    font-size: 0.85rem;
+    color: #9ca3af;
+}
+
+/* =============================================================== */
+/* ==================== BARRA DE BÚSQUEDA ======================== */
+/* =============================================================== */
+.search-bar {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: none;
+}
+
+.search-bar.active {
+    display: block;
+}
+
+.search-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background-color: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 0.5rem;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #dc2626;
+}
+
+/* =============================================================== */
+/* ==================== CARRUSEL HERO ============================ */
+/* =============================================================== */
+.hero-carousel {
+    position: relative;
+    height: 100vh;
+    margin-top: 4rem;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Overlay con gradiente para mejor legibilidad */
+.carousel-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+}
+
+.carousel-content {
+    width: 100%;
+    padding: 4rem 2rem 4rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Título del carrusel con animación */
+.carousel-title {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    animation: slideUpFade 0.8s ease-out;
+}
+
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Metadatos de la película */
+.carousel-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    color: #d1d5db;
+    animation: slideUpFade 0.8s ease-out 0.2s both;
+}
+
+.carousel-description {
+    font-size: 1.25rem;
+    color: #d1d5db;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    max-width: 700px;
+    animation: slideUpFade 0.8s ease-out 0.4s both;
+}
+
+/* Botones de acción del carrusel */
+.carousel-buttons {
+    display: flex;
+    gap: 1rem;
+    animation: slideUpFade 0.8s ease-out 0.6s both;
+}
+
+.btn-primary {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #e5e5e5;
+}
+
+.btn-secondary {
+    background-color: rgba(31, 31, 31, 0.8);
+    color: #ffffff;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(31, 31, 31, 1);
+}
+
+/* Controles de navegación del carrusel */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    border: none;
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    font-size: 2rem;
+    transition: background-color 0.3s;
+}
+
+.carousel-nav:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-nav.prev {
+    left: 1rem;
+}
+
+.carousel-nav.next {
+    right: 1rem;
+}
+
+/* Indicadores de posición del carrusel */
+.carousel-indicators {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.indicator {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background-color: #6b7280;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.indicator.active {
+    background-color: #dc2626;
+}
+
+/* =============================================================== */
+/* ==================== SECCIONES DE CONTENIDO =================== */
+/* =============================================================== */
+.content-section {
+    max-width: 1400px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+/* Grid de películas responsive */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Tarjetas de película con efectos hover */
+.movie-card {
+    position: relative;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-10px);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+/* Overlay de información al hacer hover */
+.movie-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+}
+
+.movie-card:hover .movie-overlay {
+    opacity: 1;
+}
+
+.movie-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.movie-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Badge de calidad de video */
+.quality-badge {
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #fbbf24;
+}
+
+/* Acciones de película (reproducir, lista, etc.) */
+.movie-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #e5e5e5;
+}
+
+.action-btn.secondary {
+    background-color: #1f1f1f;
+    color: #ffffff;
+}
+
+.action-btn.secondary:hover {
+    background-color: #374151;
+}
+
+/* =============================================================== */
+/* ==================== SECCIÓN DE PLANES ======================== */
+/* =============================================================== */
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.plan-card {
+    background-color: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: border-color 0.3s;
+}
+
+.plan-card:hover {
+    border-color: #dc2626;
+}
+
+.plan-name {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.plan-price {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #dc2626;
+    margin-bottom: 0.25rem;
+}
+
+.plan-period {
+    color: #9ca3af;
+    margin-bottom: 1.5rem;
+}
+
+.plan-features {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.plan-features li {
+    padding: 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.plan-features li::before {
+    content: "•";
+    color: #dc2626;
+    font-size: 1.5rem;
+}
+
+.plan-btn {
+    width: 100%;
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.plan-btn:hover {
+    background-color: #b91c1c;
+}
+
+/* =============================================================== */
+/* ==================== MODALES ================================== */
+/* =============================================================== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-title {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #ffffff;
+}
+
+/* Formularios de autenticación */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1rem;
+    background-color: #1f1f1f;
+    border: 2px solid #333;
+    border-radius: 0.5rem;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #dc2626;
+}
+
+.form-btn {
+    width: 100%;
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.form-btn:hover {
+    background-color: #b91c1c;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 1rem;
+    color: #9ca3af;
+}
+
+.form-link {
+    color: #dc2626;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.form-link:hover {
+    text-decoration: underline;
+}
+
+/* =============================================================== */
+/* ==================== ICONOS SOCIALES MEJORADOS ================ */
+/* =============================================================== */
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 1.5rem 0;
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.social-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.social-icon::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: inherit;
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+}
+
+.social-icon span {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: translateY(-10px) scale(1.15) rotate(5deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.social-icon:hover::before {
+    opacity: 1;
+}
+
+.social-icon:hover::after {
+    opacity: 0.6;
+}
+
+.social-icon:hover span {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.social-icon:active {
+    transform: translateY(-8px) scale(1.05);
+}
+
+/* Estilos específicos para cada red social */
+.social-facebook {
+    background: linear-gradient(135deg, #3b5998, #2d4373);
+    color: white;
+}
+
+.social-facebook::before {
+    background: linear-gradient(135deg, #4c70c7, #3b5998);
+}
+
+.social-facebook:hover {
+    animation: pulse-facebook 1.5s infinite;
+}
+
+@keyframes pulse-facebook {
+    0%, 100% { box-shadow: 0 10px 30px rgba(59, 89, 152, 0.4); }
+    50% { box-shadow: 0 10px 40px rgba(59, 89, 152, 0.8); }
+}
+
+/* Twitter/X */
+.social-twitter {
+    background: linear-gradient(135deg, #000000, #1a1a1a);
+    color: white;
+}
+
+.social-twitter::before {
+    background: linear-gradient(135deg, #333333, #000000);
+}
+
+.social-twitter:hover {
+    animation: pulse-twitter 1.5s infinite;
+}
+
+@keyframes pulse-twitter {
+    0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
+    50% { box-shadow: 0 10px 40px rgba(29, 161, 242, 0.6); }
+}
+
+/* Instagram */
+.social-instagram {
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: white;
+}
+
+.social-instagram::before {
+    background: linear-gradient(135deg, #f5a742 0%, #f07746 25%, #e63950 50%, #d6327a 75%, #c72a94 100%);
+}
+
+.social-instagram:hover {
+    animation: pulse-instagram 1.5s infinite;
+}
+
+@keyframes pulse-instagram {
+    0%, 100% { box-shadow: 0 10px 30px rgba(240, 148, 51, 0.5); }
+    50% { box-shadow: 0 10px 40px rgba(188, 24, 136, 0.8); }
+}
+
+/* YouTube */
+.social-youtube {
+    background: linear-gradient(135deg, #FF0000, #cc0000);
+    color: white;
+}
+
+.social-youtube::before {
+    background: linear-gradient(135deg, #ff3333, #FF0000);
+}
+
+.social-youtube:hover {
+    animation: pulse-youtube 1.5s infinite;
+}
+
+@keyframes pulse-youtube {
+    0%, 100% { box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4); }
+    50% { box-shadow: 0 10px 40px rgba(255, 0, 0, 0.8); }
+}
+
+/* TikTok */
+.social-tiktok {
+    background: linear-gradient(135deg, #000000, #333333);
+    color: white;
+    position: relative;
+}
+
+.social-tiktok::before {
+    background: linear-gradient(135deg, #69C9D0, #EE1D52);
+}
+
+.social-tiktok:hover {
+    animation: pulse-tiktok 1.5s infinite;
+}
+
+@keyframes pulse-tiktok {
+    0%, 100% { box-shadow: 0 10px 30px rgba(105, 201, 208, 0.4); }
+    50% { box-shadow: 0 10px 40px rgba(238, 29, 82, 0.6); }
+}
+
+/* WhatsApp */
+.social-whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+}
+
+.social-whatsapp::before {
+    background: linear-gradient(135deg, #34e877, #25D366);
+}
+
+.social-whatsapp:hover {
+    animation: pulse-whatsapp 1.5s infinite;
+}
+
+@keyframes pulse-whatsapp {
+    0%, 100% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); }
+    50% { box-shadow: 0 10px 40px rgba(37, 211, 102, 0.8); }
+}
+
+/* LinkedIn */
+.social-linkedin {
+    background: linear-gradient(135deg, #0077B5, #005582);
+    color: white;
+}
+
+.social-linkedin::before {
+    background: linear-gradient(135deg, #0095d9, #0077B5);
+}
+
+.social-linkedin:hover {
+    animation: pulse-linkedin 1.5s infinite;
+}
+
+@keyframes pulse-linkedin {
+    0%, 100% { box-shadow: 0 10px 30px rgba(0, 119, 181, 0.4); }
+    50% { box-shadow: 0 10px 40px rgba(0, 119, 181, 0.8); }
+}
+
+/* =============================================================== */
+/* ==================== FOOTER =================================== */
+/* =============================================================== */
+footer {
+    background-color: #1a1a1a;
+    padding: 3rem 2rem;
+    margin-top: 5rem;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h4 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.footer-section.brand {
+    color: #dc2626;
+}
+
+.footer-section p, .footer-section a {
+    color: #9ca3af;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.footer-section a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #333;
+    color: #6b7280;
+}
+
+/* =============================================================== */
+/* ==================== RESPONSIVE DESIGN ======================== */
+/* =============================================================== */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .carousel-title {
+        font-size: 2.5rem;
+    }
+
+    .carousel-description {
+        font-size: 1rem;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .movie-card img {
+        height: 250px;
+    }
+
+    .social-icons {
+        gap: 0.75rem;
+    }
+    
+    .social-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Clase utilitaria para ocultar elementos */
+.hidden {
+    display: none;
+}
+
+/* =============================================================== */
+/* ============ PERFILES DE TIEMPO Y RECOMENDACIONES ============= */
+/* =============================================================== */
+
+/* Indicadores de recomendación por horario */
+.movie-card[data-time-recommended="true"] {
+    position: relative;
+}
+
+.movie-card[data-time-recommended="true"]::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dc2626, #fbbf24);
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+    animation: pulse-time 2s infinite;
+}
+
+@keyframes pulse-time {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+    }
+    50% { 
+        transform: scale(1.2);
+        box-shadow: 0 0 20px rgba(220, 38, 38, 0.9);
+    }
+}
+
+/* Badge de perfil horario en el header */
+.time-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    margin-left: 1rem;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sección de recomendaciones horarias */
+.time-recommendation-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.time-profile-icon {
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* =============================================================== */
+/* ============ REPRODUCTOR DE VIDEO Y IA ======================== */
+/* =============================================================== */
+
+/* Modal del reproductor que cubre toda la pantalla */
+.modal-player {
+    position: fixed;
+    z-index: 4000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-player.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Contenedor principal del video */
+.player-container {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    cursor: default;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Iframe del video de YouTube */
+.player-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Botón de cerrar el reproductor */
+.player-close {
+    position: absolute;
+    top: -50px;
+    right: -10px;
+    font-size: 2.5rem;
+    color: #fff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+    z-index: 4002;
+}
+
+.player-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    color: #dc2626;
+}
+
+/* =============================================================== */
+/* ============ INTERFAZ DE EXPLICACIÓN POR IA =================== */
+/* =============================================================== */
+
+/* Contenedor de controles IA */
+#ai-explainer-ui {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4010;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+/* Botón principal de IA */
+.ai-button {
+    pointer-events: auto;
+    background-color: rgba(220, 38, 38, 0.85);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-button:hover {
+    transform: scale(1.05);
+    background-color: #dc2626;
+}
+
+/* Panel de explicación IA */
+.ai-explanation-panel {
+    pointer-events: auto;
+    position: absolute;
+    bottom: 70px;
+    right: 20px;
+    width: 380px;
+    max-width: 90vw;
+    max-height: 300px;
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ai-explanation-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Cabecera del panel IA */
+.ai-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ai-panel-header h3 {
+    font-size: 1rem;
+    color: #dc2626;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-close-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 0.5;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+.ai-close-btn:hover {
+    color: #fff;
+}
+
+/* Cuerpo del texto de explicación */
+.ai-panel-body {
+    padding: 1.2rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #dc2626 rgba(255,255,255,0.1);
+}
+
+.ai-panel-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ai-panel-body::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);
+}
+
+.ai-panel-body::-webkit-scrollbar-thumb {
+    background-color: #dc2626;
+    border-radius: 10px;
+}
+
+.ai-panel-body p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    color: #e5e5e5;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+/* =============================================================== */
+/* ============ VISTA DE BÚSQUEDA Y RESULTADOS =================== */
+/* =============================================================== */
+
+/* Título de la vista de películas/búsqueda */
+#moviesViewTitle {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #ffffff;
+    border-left: 4px solid #dc2626;
+    padding-left: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Mensaje cuando no hay resultados de búsqueda */
+.no-results-message {
+    color: #9ca3af;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 5rem 1rem;
+    grid-column: 1 / -1;
+}
+
+/* =============================================================== */
+/* ============ PANEL DE DETALLES PLEGABLE ======================= */
+/* =============================================================== */
+
+/* Panel de detalles que se despliega desde la tarjeta */
+.details-panel {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
+                opacity 0.4s ease-out;
+}
+
+.details-panel.active {
+    max-height: 500px;
+    opacity: 1;
+}
+
+/* Contenido interno del panel */
+.details-panel-content {
+    padding: 1.5rem;
+    position: relative;
+}
+
+.details-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.details-panel-header h3 {
+    font-size: 1.3rem;
+    margin: 0;
+    color: #fff;
+}
+
+.details-panel-header .details-meta {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    margin-top: 5px;
+}
+
+.details-panel-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #d1d5db;
+    max-height: 120px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Botón de cierre del panel */
+.details-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.details-close-btn:hover {
+    color: #fff;
+}
+
+/* =============================================================== */
+/* ============ BOTÓN "MI LISTA" FUNCIONAL ======================= */
+/* =============================================================== */
+
+/* Estados del botón de Mi Lista */
+.action-btn.secondary {
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+/* Estado activo cuando la película está en la lista */
+.action-btn.secondary.active {
+    background-color: #dc2626;
+    color: #ffffff;
+    transform: scale(1.1);
+}

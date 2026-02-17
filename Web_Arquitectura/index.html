@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEVERSE - Tu Plataforma de Streaming</title>
+    <!-- Favicon dinámico usando emoji -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+    <link rel="stylesheet" href="css/styles.css"> 
+</head>
+<body>
+    <!-- =============================================================== -->
+    <!-- ==================== PANTALLA DE CARGA ======================== -->
+    <!-- =============================================================== -->
+    <div id="loading-screen">
+        <div style="text-align: center;">
+            <!-- Logo animado en 3D -->
+            <div class="logo-3d">🎬</div>
+            <h1 class="loading-text">CINEVERSE</h1>
+            <!-- Barra de progreso animada -->
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- ==================== MENÚ LATERAL ============================= -->
+    <!-- =============================================================== -->
+    
+    <!-- Overlay para cerrar menú al hacer clic fuera -->
+    <div class="side-menu-overlay" id="sideMenuOverlay" onclick="toggleSideMenu()"></div>
+
+    <!-- Menú lateral deslizante -->
+    <div class="side-menu" id="sideMenu">
+        <!-- Cabecera del menú con logo y botón cerrar -->
+        <div class="side-menu-header">
+            <div class="side-menu-logo">
+                <span>🎬</span>
+                <span>CINEVERSE</span>
+            </div>
+            <button class="side-menu-close" onclick="toggleSideMenu()">×</button>
+        </div>
+        
+        <!-- Contenido principal del menú -->
+        <div class="side-menu-content">
+            <!-- Elementos de navegación del menú -->
+            <button class="side-menu-item" onclick="navigateFromMenu('home')">
+                <span class="icon">🏠</span>
+                <span>Inicio</span>
+            </button>
+            
+            <button class="side-menu-item" onclick="navigateFromMenu('movies')">
+                <span class="icon">🎬</span>
+                <span>Películas</span>
+            </button>
+            
+            <button class="side-menu-item" onclick="navigateFromMenu('novedades')">
+                <span class="icon">✨</span>
+                <span>Novedades</span>
+            </button>
+            
+            <button class="side-menu-item" onclick="navigateFromMenu('mylist')">
+                <span class="icon">📋</span>
+                <span>Mi Lista</span>
+            </button>
+            
+            <button class="side-menu-item" onclick="navigateFromMenu('plans')">
+                <span class="icon">💎</span>
+                <span>Planes</span>
+            </button>
+            
+            <!-- Separador visual -->
+            <div class="side-menu-divider"></div>
+            
+            <!-- Opciones de cuenta y configuración -->
+            <button class="side-menu-item" onclick="navigateFromMenu('profile')">
+                <span class="icon">👤</span>
+                <span>Mi perfil</span>
+            </button>
+            
+            <button class="side-menu-item" onclick="navigateFromMenu('settings')">
+                <span class="icon">⚙️</span>
+                <span>Configuración</span>
+            </button>
+            
+            <button class="side-menu-item" onclick="navigateFromMenu('help')">
+                <span class="icon">❓</span>
+                <span>Ayuda</span>
+            </button>
+            
+            <!-- Separador visual -->
+            <div class="side-menu-divider"></div>
+            
+            <!-- Botón de cierre de sesión -->
+            <button class="side-menu-item" onclick="logout()">
+                <span class="icon">🚪</span>
+                <span>Cerrar sesión</span>
+            </button>
+        </div>
+        
+        <!-- Información del usuario en la parte inferior del menú -->
+        <div class="side-menu-user">
+            <div class="side-menu-avatar">👤</div>
+            <div class="side-menu-user-info">
+                <h4>Usuario</h4>
+                <p>usuario@cineverse.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- ==================== HEADER PRINCIPAL ========================= -->
+    <!-- =============================================================== -->
+    <header>
+        <div class="header-content">
+            <!-- Logo que también funciona como botón del menú -->
+            <div class="logo" onclick="toggleSideMenu()">
+                <span>🎬</span>
+                <span>CINEVERSE</span>
+            </div>
+            
+            <!-- Menú de navegación principal -->
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showView('home')">Inicio</a></li>
+                <li><a href="#" onclick="showView('movies')">Películas</a></li>
+                <li><a href="#" onclick="showView('novedades')">Novedades</a></li>
+                <li><a href="#" onclick="showView('mylist')">Mi Lista</a></li>
+                <li><a href="#" onclick="showView('plans')">Planes</a></li>
+            </ul>
+            
+            <!-- Acciones del header (búsqueda, notificaciones, usuario) -->
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+                <button class="icon-btn">🔔</button>
+                <button class="icon-btn" onclick="openModal('auth')">👤</button>
+            </div>
+        </div>
+        
+        <!-- Barra de búsqueda desplegable -->
+        <div class="search-bar" id="searchBar">
+            <input 
+                type="text" 
+                class="search-input" 
+                placeholder="Buscar películas, series, actores..."
+                oninput="searchMovies(this.value)"  <!-- Búsqueda en tiempo real -->
+            >
+        </div>
+    </header>
+
+    <!-- =============================================================== -->
+    <!-- ==================== CONTENIDO PRINCIPAL ====================== -->
+    <!-- =============================================================== -->
+    <main id="mainContent">
+        <!-- ==================== CARRUSEL HERO ======================== -->
+        <section class="hero-carousel" id="heroCarousel">
+            <!-- Slides del carrusel con películas destacadas -->
+            <div class="carousel-slide active">
+                <img src="https://i.pinimg.com/736x/48/0e/03/480e03596c3668f57ac112548c3ba060.jpg" alt="The Emoji Movie">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h1 class="carousel-title">The Emoji Movie</h1>
+                        <div class="carousel-meta">
+                            <span>⏱️ 86 min</span>
+                            <span>2017</span>
+                            <span class="quality-badge">4K</span>
+                        </div>
+                        <p class="carousel-description">Gene, un emoji multifacético, se embarca en una aventura para convertirse en un emoji normal.</p>
+                        <div class="carousel-buttons">
+                            <button class="btn-primary">▶️ Reproducir</button>
+                            <button class="btn-secondary">ℹ️ Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slides adicionales del carrusel (estructura similar) -->
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1920&h=1080&fit=crop&q=80" alt="Inception">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h1 class="carousel-title">Inception</h1>
+                        <div class="carousel-meta">
+                            <span>⏱️ 148 min</span>
+                            <span>2010</span>
+                            <span class="quality-badge">4K</span>
+                        </div>
+                        <p class="carousel-description">Un ladrón experto en el arte de extraer secretos del subconsciente durante el sueño.</p>
+                        <div class="carousel-buttons">
+                            <button class="btn-primary">▶️ Reproducir</button>
+                            <button class="btn-secondary">ℹ️ Más información</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Más slides... -->
+            
+            <!-- Controles de navegación del carrusel -->
+            <button class="carousel-nav prev" onclick="changeSlide(-1)">‹</button>
+            <button class="carousel-nav next" onclick="changeSlide(1)">›</button>
+            
+            <!-- Indicadores de posición del carrusel -->
+            <div class="carousel-indicators">
+                <button class="indicator active" onclick="goToSlide(0)"></button>
+                <button class="indicator" onclick="goToSlide(1)"></button>
+                <button class="indicator" onclick="goToSlide(2)"></button>
+                <button class="indicator" onclick="goToSlide(3)"></button>
+                <button class="indicator" onclick="goToSlide(4)"></button>
+            </div>
+        </section>
+
+        <!-- ==================== VISTA DE INICIO ====================== -->
+        <div id="homeView">
+            <!-- Sección de películas en tendencia -->
+            <section class="content-section">
+                <h2 class="section-title">En Tendencia</h2>
+                <div class="movies-grid" id="trendingMovies"></div>
+            </section>
+
+            <!-- Sección de top en Ecuador -->
+            <section class="content-section">
+                <h2 class="section-title">Top en Ecuador</h2>
+                <div class="movies-grid" id="topEcuador"></div>
+            </section>
+
+            <!-- Sección de recomendaciones personalizadas -->
+            <section class="content-section">
+                <h2 class="section-title">Recomendadas para ti</h2>
+                <div class="movies-grid" id="recommended"></div>
+            </section>
+
+            <!-- Sección de documentales -->
+            <section class="content-section">
+                <h2 class="section-title">Documentales</h2>
+                <div class="movies-grid" id="documentaries"></div>
+            </section>
+
+            <!-- Sección de comedia -->
+            <section class="content-section">
+                <h2 class="section-title">Comedia</h2>
+                <div class="movies-grid" id="comedy"></div>
+            </section>
+        </div>
+
+        <!-- ==================== VISTA DE PELÍCULAS =================== -->
+        <div id="moviesView" class="hidden">
+            <section class="content-section">
+                <!-- Título dinámico que cambia entre catálogo y resultados de búsqueda -->
+                <h1 id="moviesViewTitle">Catálogo Completo</h1>
+                <div class="movies-grid" id="allMovies">
+                    <!-- Los resultados de la búsqueda o el catálogo aparecerán aquí dinámicamente -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VISTA DE NOVEDADES =================== -->
+        <div id="novedadesView" class="hidden">
+            <section class="content-section">
+                <h1 style="font-size: 3rem; margin-bottom: 2rem;">Novedades</h1>
+                <p style="font-size: 1.2rem; color: #9ca3af; margin-bottom: 2rem;">Los últimos estrenos y contenido recién agregado</p>
+                <div class="movies-grid" id="novedadesMovies"></div>
+            </section>
+        </div>
+
+        <!-- ==================== VISTA MI LISTA ======================= -->
+        <div id="mylistView" class="hidden">
+            <section class="content-section">
+                <h1 style="font-size: 3rem; margin-bottom: 2rem;">Mi Lista</h1>
+                <p style="font-size: 1.2rem; color: #9ca3af; margin-bottom: 2rem;">Tus películas y series guardadas</p>
+                <div id="myListContent">
+                    <!-- Grid de películas en la lista del usuario -->
+                    <div class="movies-grid" id="myListMovies"></div>
+                    <!-- Estado vacío cuando no hay contenido -->
+                    <div id="emptyList" style="text-align: center; padding: 4rem 0; color: #6b7280;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📋</div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Tu lista está vacía</h3>
+                        <p>Agrega películas a tu lista para verlas más tarde</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VISTA DE PLANES ====================== -->
+        <div id="plansView" class="hidden">
+            <section class="content-section">
+                <h1 style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">Elige tu plan</h1>
+                <p style="text-align: center; font-size: 1.25rem; color: #9ca3af; margin-bottom: 3rem;">Cancela cuando quieras</p>
+                <div class="plans-grid">
+                    <!-- Tarjeta de plan básico -->
+                    <div class="plan-card">
+                        <h3 class="plan-name">Básico</h3>
+                        <div class="plan-price">$5</div>
+                        <div class="plan-period">/mes</div>
+                        <ul class="plan-features">
+                            <li>Calidad HD</li>
+                            <li>1 dispositivo simultáneo</li>
+                            <li>Sin anuncios</li>
+                        </ul>
+                        <button class="plan-btn">Seleccionar Plan</button>
+                    </div>
+                    
+                    <!-- Tarjeta de plan estándar -->
+                    <div class="plan-card">
+                        <h3 class="plan-name">Estándar</h3>
+                        <div class="plan-price">$10</div>
+                        <div class="plan-period">/mes</div>
+                        <ul class="plan-features">
+                            <li>Calidad 4K</li>
+                            <li>2 dispositivos simultáneos</li>
+                            <li>Descargas disponibles</li>
+                            <li>Sin anuncios</li>
+                        </ul>
+                        <button class="plan-btn">Seleccionar Plan</button>
+                    </div>
+                    
+                    <!-- Tarjeta de plan premium -->
+                    <div class="plan-card">
+                        <h3 class="plan-name">Premium</h3>
+                        <div class="plan-price">$20</div>
+                        <div class="plan-period">/mes</div>
+                        <ul class="plan-features">
+                            <li>Calidad 4K UHD</li>
+                            <li>4 dispositivos simultáneos</li>
+                            <li>Descargas ilimitadas</li>
+                            <li>Audio espacial</li>
+                            <li>Sin anuncios</li>
+                        </ul>
+                        <button class="plan-btn">Seleccionar Plan</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- =============================================================== -->
+    <!-- ==================== MODAL DE AUTENTICACIÓN =================== -->
+    <!-- =============================================================== -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="authTitle">Iniciar Sesión</h2>
+                <button class="close-btn" onclick="closeModal('auth')">×</button>
+            </div>
+            <form id="authForm">
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="form-btn" id="authBtn">Ingresar</button>
+            </form>
+            <div class="form-footer">
+                <span id="authSwitch">¿No tienes cuenta? <a class="form-link" onclick="toggleAuthMode()">Regístrate</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- ==================== FOOTER =================================== -->
+    <!-- =============================================================== -->
+    <footer>
+        <div class="footer-content">
+            <!-- Sección de marca -->
+            <div class="footer-section brand">
+                <h4>CINEVERSE</h4>
+                <p style="color: #9ca3af;">Tu destino para el mejor entretenimiento</p>
+            </div>
+            
+            <!-- Sección de enlaces legales -->
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <a href="#">Términos de uso</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Centro de ayuda</a>
+            </div>
+            
+            <!-- Sección corporativa -->
+            <div class="footer-section">
+                <h4>Empresa</h4>
+                <a href="#">Acerca de</a>
+                <a href="#">Empleos</a>
+                <a href="#">Contacto</a>
+            </div>
+            
+            <!-- Sección de redes sociales -->
+            <div class="footer-section">
+                <h4>Social</h4>
+                <a href="https://facebook.com/cineverse" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://twitter.com/cineverse" target="_blank" rel="noopener noreferrer">Twitter/X</a>
+                <a href="https://instagram.com/cineverse" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://youtube.com/cineverse" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+        </div>
+
+        <!-- Iconos de redes sociales con mejor accesibilidad -->
+        <div class="social-icons">
+            <a href="https://facebook.com/cineverse" target="_blank" rel="noopener noreferrer" class="social-icon social-facebook" aria-label="Síguenos en Facebook" title="Facebook">
+                <span>📘</span>
+            </a>
+            <a href="https://twitter.com/cineverse" target="_blank" rel="noopener noreferrer" class="social-icon social-twitter" aria-label="Síguenos en Twitter/X" title="Twitter/X">
+                <span>✖️</span>
+            </a>
+            <a href="https://instagram.com/cineverse" target="_blank" rel="noopener noreferrer" class="social-icon social-instagram" aria-label="Síguenos en Instagram" title="Instagram">
+                <span>📸</span>
+            </a>
+            <a href="https://youtube.com/cineverse" target="_blank" rel="noopener noreferrer" class="social-icon social-youtube" aria-label="Suscríbete en YouTube" title="YouTube">
+                <span>▶️</span>
+            </a>
+            <a href="https://tiktok.com/@cineverse" target="_blank" rel="noopener noreferrer" class="social-icon social-tiktok" aria-label="Síguenos en TikTok" title="TikTok">
+                <span>🎵</span>
+            </a>
+            <a href="https://wa.me/593999999999" target="_blank" rel="noopener noreferrer" class="social-icon social-whatsapp" aria-label="Contáctanos por WhatsApp" title="WhatsApp">
+                <span>💬</span>
+            </a>
+            <a href="https://linkedin.com/company/cineverse" target="_blank" rel="noopener noreferrer" class="social-icon social-linkedin" aria-label="Conéctate en LinkedIn" title="LinkedIn">
+                <span>💼</span>
+            </a>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            © 2025 CINEVERSE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- =============================================================== -->
+    <!-- ============ MODAL DE REPRODUCTOR DE VIDEO ==================== -->
+    <!-- =============================================================== -->
+    <div id="playerModal" class="modal-player" onclick="closePlayer(event)">
+        <div class="player-container">
+            <button class="close-btn player-close" onclick="closePlayer(null, true)">×</button>
+            <!-- Iframe para reproducir contenido de video -->
+            <iframe id="videoPlayer" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            
+            <!-- Interfaz de explicación por IA para escenas complejas -->
+            <div id="ai-explainer-ui">
+                <button class="ai-button" onclick="requestSceneExplanation()">No entiendo esta parte 🤖</button>
+                <div class="ai-explanation-panel" id="aiExplanationPanel">
+                    <div class="ai-panel-header">
+                        <h3>🤖 Explicación IA</h3>
+                        <button class="ai-close-btn" onclick="resumeWatching()">×</button>
+                    </div>
+                    <div class="ai-panel-body">
+                        <p id="aiExplanationText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS JS =============================== -->
+    <script src="js/movies.js"></script>      <!-- Gestión de películas y catálogo -->
+    <script src="js/carousel.js"></script>    <!-- Funcionalidad del carrusel hero -->
+    <script src="js/auth.js"></script>        <!-- Autenticación y gestión de usuarios -->
+    <script src="js/App.js"></script>         <!-- Funcionalidad principal de la app -->
+    <script src="js/timeProfiles.js"></script><!-- Perfiles de tiempo y recomendaciones -->
+</body>
+</html>
